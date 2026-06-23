@@ -1,0 +1,9 @@
+torch
+torchvision
+streamlit
+streamlit-drawable-canvas
+Pillow
+numpy
+matplotlib
+seaborn
+scikit-learn

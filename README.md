@@ -1,75 +1,124 @@
-# 🖊️ MNIST Digit Recognition with PyTorch
+---
+title: MNIST Digit Recognition System
+emoji: ✍️
+colorFrom: purple
+colorTo: blue
+sdk: streamlit
+sdk_version: 1.58.0
+app_file: app.py
+pinned: false
+---
 
-This project implements a **handwritten digit recognition system** using the [MNIST dataset](http://yann.lecun.com/exdb/mnist/) and **PyTorch** and then and deploy as an interactive Streamlit web app. It demonstrates the complete workflow: **loading data, building & training a neural network, saving model weights, reloading them, and applying them to make a streamlit web app**. Users can draw digits (0–9) on a canvas, and the model instantly predicts the number — just like a mini AI-powered whiteboard!
+# ✍️ MNIST Handwritten Digit Recognition System
+
+An AI-powered handwritten digit recognition system using **Convolutional Neural Networks (CNN)** with **99.43% test accuracy**. This project demonstrates the practical application of Deep Learning for image classification with a user-friendly web interface.
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-red)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.58.0-brightgreen)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+![Accuracy](https://img.shields.io/badge/Accuracy-99.43%25-success)
 
 ---
 
-## 📊 Dataset
+## 📋 Table of Contents
 
-* **Dataset:** MNIST (Modified National Institute of Standards and Technology)
-* **Images:** 70,000 grayscale images of digits (0–9)
-
-  * Training: 60,000
-  * Testing: 10,000
-* **Image size:** 28 × 28 pixels
-* **Download:** Automatically handled with `torchvision.datasets.MNIST`
-
----
-
-## ⚙️ Requirements
-
-To run this project, install the following dependencies:
-
-```bash
-pip install torch torchvision matplotlib streamlit streamlit-drawable-canvas
-```
----
-
-## 🚀 Quick Usage
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/your-username/MNIST-Digit-Recognition-PyTorch.git
-cd MNIST-Digit-Recognition-PyTorch
-```
-
-2. Open `notebook.ipynb` in Google Colab and run the cells to train/evaluate the model.
-
-3. To use pretrained weights (skip training):
-
-```python
-import torch
-from model import MNISTModel
-
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-model = MNISTModel().to(device)
-model.load_state_dict(torch.load("models/digit_recognition_0.pth", map_location=device))
-model.eval()
-```
+- [Overview](#-overview)
+- [Features](#-features)
+- [Demo](#-demo)
+- [Project Structure](#-project-structure)
+- [Installation](#-installation)
+- [Usage](#-usage)
+- [Model Architecture](#-model-architecture)
+- [Results](#-results)
+- [Technologies Used](#-technologies-used)
+- [Contributors](#-contributors)
+- [License](#-license)
 
 ---
 
-## 📈 Results
+## 📖 Overview
 
-Predictions of the Model:
-```markdown
-![Prediction 1](images/pred1.jpeg)
-![Prediction 2](images/pred2.jpeg)
-```
+The MNIST Digit Recognition System is an Artificial Intelligence and Deep Learning based project developed to identify and classify handwritten digits (0-9). The system utilizes a **Convolutional Neural Network (CNN)** trained on the MNIST dataset, which contains 70,000 grayscale images of handwritten digits.
+
+### Key Highlights
+- ✅ **99.43% Test Accuracy** - State-of-the-art performance
+- ✅ **Real-time Recognition** - Draw digits and get instant predictions
+- ✅ **Confidence Scoring** - Shows how certain the model is
+- ✅ **Input Validation** - Rejects letters and invalid drawings
+- ✅ **Prediction History** - Tracks all predictions
+- ✅ **Model Comparison** - CNN vs MLP performance analysis
+
+---
+
+## ✨ Features
+
+| Feature | Description |
+| :--- | :--- |
+| **🎨 Drawing Canvas** | Draw digits directly in the browser |
+| **🔍 Real-time Prediction** | Instant digit recognition with confidence score |
+| **📊 Confidence Bar** | Visual confidence indicator |
+| **📈 Top-3 Predictions** | Shows alternative predictions |
+| **⚙️ Confidence Threshold** | Adjustable acceptance threshold |
+| **📋 Prediction History** | Track all predictions with timestamps |
+| **🔬 Input Validation** | Rejects letters, scribbles, and empty drawings |
+| **📊 Model Comparison** | Compare CNN vs MLP performance |
+| **📱 Responsive Design** | Works on desktop and mobile devices |
 
 ---
 
-## 🗂️ Project Structure
+## 🎥 Demo
 
-```
-MNIST-Digit-Recognition/
-│── notebook.ipynb                   # Main training/testing notebook
-│── models/                          # Saved weights
-│   └── digit_recognition_0.pth
-│── README.md                        # This file
-│── images/                          # Example output images for README
-├── app.py
-```
+### Live Demo on Hugging Face Spaces
+👉 [https://huggingface.co/spaces/ishmaldev99/MNIST-DIGIT-RECOGNITION](https://huggingface.co/spaces/ishmaldev99/MNIST-DIGIT-RECOGNITION)
+
+### How It Works
+
+1. **Draw** a digit (0-9) on the canvas
+2. Click **Predict**
+3. The AI instantly recognizes your digit
+4. View confidence score and alternative predictions
+
+![Demo Screenshot](media/web_app.png)
 
 ---
+
+## 📁 Project Structure
+MNIST-Digit-Recognition-PyTorch/
+│
+├── app.py # Main Streamlit web application
+├── train.py # Model training script
+├── compare_models.py # MLP vs CNN comparison
+├── requirements.txt # Python dependencies
+├── README.md # Project documentation
+│
+├── models/
+│ └── digit_recognition_0.pth # Trained model file
+│
+├── data/
+│ └── (MNIST dataset auto-downloads here)
+│
+├── results/
+│ ├── confusion_matrix.png
+│ ├── training_curves.png
+│ ├── model_comparison_curves.png
+│ ├── model_comparison_barchart.png
+│ └── predictions.png
+│
+
+---
+
+## 🚀 Installation
+
+### Prerequisites
+- Python 3.10 or higher
+- pip (Python package manager)
+
+### Install Dependencies
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+### Run the Web Application
+python -m streamlit run app.py
+
+### Compare Models (MLP vs CNN)
+python compare_models.py
